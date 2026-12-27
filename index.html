@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>왕글씨 휴무일 계산기 — 경비원 격일·2근1휴 휴무 달력</title>
+<meta name="description" content="경비원 격일(2일 주기)·2근 1휴·3근 1휴 근무자의 쉬는 날을 왕글씨로 바로 보여 주는 무료 휴무일 계산기. 오늘 휴무 여부, 이번 달 홀수일·짝수일 휴무, 다음 달 휴무, 가족 링크 복사까지 한 화면에.">
+<meta name="keywords" content="경비원 격일 휴무 달력, 왕글씨 휴무일 계산기, 이번 달 짝수일 홀수일 휴무, 2근1휴 휴무일, 3근1휴 휴무일, 교대근무 휴무 계산기">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#166534">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="휴무일">
+<link rel="canonical" href="https://dntrlsek4321.github.io/shift-off-calc/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dntrlsek4321.github.io/shift-off-calc/">
+<meta property="og:site_name" content="왕글씨 휴무일 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="왕글씨 휴무일 계산기 — 오늘 쉬는 날? 한눈에!">
+<meta property="og:description" content="경비원 격일·2근 1휴·3근 1휴 근무자의 쉬는 날을 큰 글씨로 바로. 이번 달 홀수일·짝수일 휴무 자동 계산, 가족 링크 복사로 부모님께 카톡 전송.">
+<meta property="og:image" content="https://dntrlsek4321.github.io/shift-off-calc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="왕글씨 휴무일 계산기 — 오늘 쉬는 날? 한눈에!">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="왕글씨 휴무일 계산기 — 오늘 쉬는 날? 한눈에!">
+<meta name="twitter:description" content="경비원 격일·2근 1휴·3근 1휴 근무자의 쉬는 날을 큰 글씨로 바로. 가족 링크 복사로 부모님께 카톡 전송.">
+<meta name="twitter:image" content="https://dntrlsek4321.github.io/shift-off-calc/og-image.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "왕글씨 휴무일 계산기",
+  "url": "https://dntrlsek4321.github.io/shift-off-calc/",
+  "description": "경비원 격일(2일 주기)·2근 1휴(3일 주기)·3근 1휴(4일 주기) 근무자의 쉬는 날을 큰 글씨로 보여 주는 무료 휴무일 계산기. 오늘 휴무 여부, 이번 달과 다음 달의 홀수일·짝수일 휴무, 월간 달력, 가족 링크 복사 기능을 제공합니다.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "HTML5 / JavaScript",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "오늘 휴무 여부 초대형 표시",
+    "격일(2일 주기)·2근 1휴(3일 주기)·3근 1휴(4일 주기) 계산",
+    "이번 달·다음 달 홀수일·짝수일 휴무 자동 안내",
+    "앞으로 7일 휴무 표시와 월간 달력",
+    "가족 링크 복사 (설정 없이 바로 보기)"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "경비원 격일 휴무는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "쉬는 날이었던 하루를 기준 휴무일로 정하면 그날부터 2일마다(예: 27일 → 29일 → 31일 → 2일) 휴무가 반복됩니다. 계산기에서 '격일(2일 주기)'을 고르고 기준 휴무일을 선택하면 끝입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이번 달 짝수일 홀수일 휴무는 어떻게 알 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "격일 근무는 한 달 동안 같은 홀수일이나 짝수일에만 쉬고, 달이 바뀌면 휴무일의 홀짝도 바뀝니다. 계산기 위쪽에 '이번 달: 홀수일 휴무', '다음 달: 짝수일 휴무 (1월 2일 토)'처럼 자동으로 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2근 1휴, 3근 1휴도 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. '2근 1휴(3일 주기)'는 쉬는 날부터 3일마다, '3근 1휴(4일 주기)'는 4일마다 쉬는 날이 반복되도록 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부모님께 휴무일을 쉽게 보여 주려면?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근무 주기와 기준 휴무일을 고른 뒤 '가족 링크 복사'를 누르고 카카오톡으로 보내면, 받는 분은 설정 없이 링크를 누르는 순간 오늘 휴무인지 바로 볼 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "왕글씨 휴무일 계산기는 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 회원가입·로그인·광고 없이 무료로 쓰는 계산기입니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --green: #166534;
+    --green-deep: #14532d;
+    --green-bright: #15803d;
+    --red: #b91c1c;
+    --red-deep: #7f1d1d;
+    --ink: #111827;
+    --muted: #4b5563;
+    --line: #d1d5db;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; max-width: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 10px 12px 28px;
+  }
+  /* Top bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 2px 2px 10px;
+  }
+  .site-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: -0.2px;
+  }
+  .family-chip {
+    display: inline-block;
+    background: #dcfce7;
+    color: var(--green-deep);
+    border: 2px solid var(--green);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .family-chip[hidden] { display: none; }
+  main { display: block; }
+
+  /* Today card */
+  .today-card {
+    border-radius: 22px;
+    padding: 18px 14px 16px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+  .today-card.is-off { background: linear-gradient(165deg, #166534 0%, #0f5a2b 100%); }
+  .today-card.is-work { background: linear-gradient(165deg, #b91c1c 0%, #7f1d1d 100%); }
+  .today-date {
+    font-size: clamp(22px, 6.4vw, 28px);
+    font-weight: 800;
+    line-height: 1.3;
+    opacity: 0.96;
+  }
+  .today-status {
+    font-size: clamp(54px, 19vw, 86px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin: 2px 0 0;
+  }
+  .today-sub {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-top: 0;
+  }
+  .next-off {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px solid rgba(255, 255, 255, 0.35);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  /* Rule box */
+  .rule-box {
+    background: var(--card);
+    border-radius: 16px;
+    border-left: 8px solid var(--green-bright);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .rule-box p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -0.3px;
+    text-wrap: balance;
+  }
+  .rule-box p + p { margin-top: 4px; color: var(--green-deep); }
+
+  /* Section card */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 12px 12px 14px;
+    margin-bottom: 12px;
+  }
+  .sec-title {
+    margin: 0 2px 8px;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+
+  /* 7-day strip */
+  .week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .week-day {
+    border: 2px solid #e5e7eb;
+    background: #fff;
+    border-radius: 12px;
+    padding: 6px 0 7px;
+    text-align: center;
+    min-width: 0;
+  }
+  .week-day .wd {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .week-day .wd.today-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 999px;
+    padding: 1px 5px;
+    font-size: 12px;
+  }
+  .week-day .wn {
+    font-size: 23px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .week-day .ws {
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.3;
+    color: #6b7280;
+  }
+  .week-day.is-off {
+    border-color: var(--green-bright);
+    background: #ecfdf5;
+  }
+  .week-day.is-off .ws { color: var(--green); }
+  .week-day.is-today {
+    box-shadow: 0 0 0 3px var(--ink);
+    border-color: var(--ink);
+  }
+  .week-day.is-sun:not(.is-off) .wn { color: #c62828; }
+  .week-day.is-sat:not(.is-off) .wn { color: #1d4ed8; }
+
+  /* Calendar */
+  .cal-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    padding: 2px 0 8px;
+  }
+  .cal-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .cal-btn {
+    flex: 1 1 0;
+    min-height: 52px;
+    padding: 0 6px;
+    font-size: 18px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    color: var(--ink);
+  }
+  .cal-btn:active { background: #e5e7eb; }
+  .cal-rule {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--green-deep);
+    background: #ecfdf5;
+    border-radius: 10px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+  }
+  .cal-weekdays, .cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .cal-weekdays div {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 4px 0 6px;
+    color: var(--muted);
+  }
+  .cal-weekdays .sun { color: #c62828; }
+  .cal-weekdays .sat { color: #1d4ed8; }
+  .cal-cell {
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cal-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cal-cell.sun .cal-num { color: #c62828; }
+  .cal-cell.sat .cal-num { color: #1d4ed8; }
+  .cal-cell.off .cal-num {
+    background: var(--green-bright);
+    color: #fff;
+    font-weight: 900;
+  }
+  .cal-cell.today .cal-num {
+    box-shadow: 0 0 0 3px var(--ink);
+  }
+  .cal-legend {
+    text-align: center;
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 700;
+  }
+  .cal-legend .dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--green-bright);
+    vertical-align: -2px;
+    margin-right: 4px;
+  }
+
+  /* Settings */
+  details.settings {
+    margin-bottom: 10px;
+  }
+  details.settings > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 15px 16px;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+  }
+  details.settings > summary::-webkit-details-marker { display: none; }
+  details.settings > summary .sum-main { display: block; }
+  details.settings > summary .sum-sub {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  details.settings > summary .arrow {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.15s;
+    flex: 0 0 auto;
+  }
+  details.settings[open] > summary .arrow { transform: rotate(180deg); }
+  details.settings[open] > summary {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .settings-body {
+    background: var(--card);
+    border-radius: 0 0 16px 16px;
+    padding: 14px 14px 16px;
+  }
+  .field { margin-bottom: 16px; }
+  .field-label {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    color: #374151;
+    margin-bottom: 8px;
+  }
+  .type-btns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .type-btn {
+    min-height: 66px;
+    padding: 6px 2px;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .type-btn small {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .type-btn[aria-pressed="true"] {
+    background: var(--green);
+    border-color: var(--green-deep);
+    color: #fff;
+  }
+  .type-btn[aria-pressed="true"] small { color: #dcfce7; }
+  .date-input, .text-input {
+    width: 100%;
+    height: 56px;
+    padding: 0 12px;
+    font-size: 21px;
+    font-weight: 800;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+  }
+  .text-input { font-size: 20px; }
+  .copy-btn {
+    width: 100%;
+    min-height: 64px;
+    border: none;
+    border-radius: 16px;
+    background: var(--green);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+  }
+  .copy-btn:active { background: var(--green-deep); }
+  .hint {
+    margin: 8px 2px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .link-box { margin-top: 10px; }
+  .link-box input {
+    width: 100%;
+    height: 46px;
+    padding: 0 10px;
+    font-size: 14px;
+    color: var(--ink);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f9fafb;
+    direction: ltr;
+  }
+  .toggle-settings-btn {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    margin: 4px 0 8px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .toggle-settings-btn[hidden] { display: none; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 6px 0 4px;
+  }
+  .channel-link {
+    color: var(--green);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    display: inline-block;
+    padding: 8px 2px;
+    white-space: nowrap;
+  }
+
+  /* FAQ */
+  details.faq {
+    margin-top: 4px;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 0 14px;
+  }
+  details.faq > summary {
+    list-style: none;
+    padding: 13px 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: #374151;
+    cursor: pointer;
+  }
+  details.faq > summary::-webkit-details-marker { display: none; }
+  details.faq > summary::after { content: " ＋"; color: var(--muted); }
+  details.faq[open] > summary::after { content: " －"; }
+  details.faq .faq-body { padding: 0 0 12px; }
+  details.faq h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 10px 0 4px;
+    line-height: 1.45;
+  }
+  details.faq p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #374151;
+    margin: 0 0 4px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(16px);
+    background: #111827;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+    max-width: 92vw;
+    text-align: center;
+    z-index: 20;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .toast, details.settings > summary .arrow { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <h1 class="site-title">왕글씨 휴무일 계산기</h1>
+    <span id="familyChip" class="family-chip" hidden></span>
+  </header>
+
+  <main>
+    <section id="todayCard" class="today-card is-off" aria-live="polite" aria-label="오늘 휴무 여부">
+      <div id="todayDate" class="today-date">오늘 (12월 27일 일)</div>
+      <div id="todayStatus" class="today-status">쉬는 날</div>
+      <div id="todaySub" class="today-sub">(휴무)</div>
+      <div id="nextOff" class="next-off">다음 쉬는 날: 12월 29일 (화) · 2일 뒤</div>
+    </section>
+
+    <section class="rule-box" aria-label="이번 달·다음 달 휴무 규칙">
+      <p id="ruleThisMonth">이번 달(12월): 홀수일 휴무</p>
+      <p id="ruleNextMonth">다음 달(1월): 짝수일 휴무 (1월 2일 토)</p>
+    </section>
+
+    <section class="card" aria-label="앞으로 7일">
+      <h2 class="sec-title">앞으로 7일</h2>
+      <div id="weekStrip" class="week-strip"></div>
+    </section>
+
+    <section class="card" aria-label="달력">
+      <h2 class="sec-title" style="display:none;">이번 달 달력</h2>
+      <div id="calTitle" class="cal-title">2026년 12월</div>
+      <div class="cal-nav">
+        <button id="prevMonth" class="cal-btn" type="button" aria-label="이전 달">◀ 이전 달</button>
+        <button id="nextMonth" class="cal-btn" type="button" aria-label="다음 달">다음 달 ▶</button>
+      </div>
+      <div id="calRule" class="cal-rule">이 달: 홀수일 휴무</div>
+      <div class="cal-weekdays" aria-hidden="true">
+        <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+      </div>
+      <div id="calDays" class="cal-days" role="grid" aria-label="월간 달력"></div>
+      <div class="cal-legend"><span class="dot"></span>초록 동그라미 = 쉬는 날 · 검은 테두리 = 오늘</div>
+    </section>
+
+    <details id="settings" class="settings">
+      <summary>
+        <span>
+          <span class="sum-main">⚙ 설정 바꾸기</span>
+          <span class="sum-sub">주기 · 기준 휴무일 · 가족 링크</span>
+        </span>
+        <span class="arrow" aria-hidden="true">▼</span>
+      </summary>
+      <div class="settings-body">
+        <div class="field">
+          <div class="field-label" id="typeLabel">근무 주기</div>
+          <div class="type-btns" role="group" aria-labelledby="typeLabel">
+            <button type="button" class="type-btn" data-type="2" aria-pressed="false">격일<small>2일 주기</small></button>
+            <button type="button" class="type-btn" data-type="3" aria-pressed="false">2근 1휴<small>3일 주기</small></button>
+            <button type="button" class="type-btn" data-type="4" aria-pressed="false">3근 1휴<small>4일 주기</small></button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="startDate">기준 휴무일 (쉬는 날이었던 날 하루)</label>
+          <input id="startDate" class="date-input" type="date" aria-describedby="startHint">
+          <p id="startHint" class="hint">달력에서 쉬는 날이었던 하루를 고르세요. 그날부터 규칙이 계산됩니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="labelInput">이름 · 호칭 (선택)</label>
+          <input id="labelInput" class="text-input" type="text" maxlength="12" placeholder="예: 아버지" autocomplete="off" enterkeyhint="done">
+        </div>
+        <button id="copyLinkBtn" class="copy-btn" type="button">🔗 가족 링크 복사</button>
+        <div id="linkBox" class="link-box" hidden>
+          <input id="linkInput" type="text" readonly aria-label="가족 링크">
+          <p class="hint">위 입력칸을 길게 눌러 복사해도 돼요.</p>
+        </div>
+        <p class="hint">복사한 링크를 카카오톡으로 보내면, 받는 분은 설정 없이 링크를 누르는 순간 오늘 휴무인지 바로 볼 수 있어요.</p>
+        <p class="hint">📱 홈 화면에 추가하면 앱처럼 열려요. (크롬 오른쪽 위 ⋮ → 홈 화면에 추가)</p>
+      </div>
+    </details>
+    <button id="toggleSettingsBtn" class="toggle-settings-btn" type="button" hidden>⚙ 설정 바꾸기 (주기 · 기준 휴무일 · 가족 링크)</button>
+
+    <footer class="footer">
+      <a class="channel-link" href="https://sleepspacelab.kr/?utm_source=shiftcalc&amp;utm_medium=tool&amp;utm_campaign=senior_shift" target="_blank" rel="noopener">야간·교대근무 후 푹 자는 법 → sleepspacelab.kr</a>
+    </footer>
+
+    <details class="faq">
+      <summary>자주 묻는 질문</summary>
+      <div class="faq-body">
+        <h3>경비원 격일 휴무는 어떻게 계산하나요?</h3>
+        <p>쉬는 날이었던 하루를 기준 휴무일로 정하면 그날부터 2일마다(예: 27일 → 29일 → 31일 → 2일) 휴무가 반복됩니다. 계산기에서 '격일(2일 주기)'을 고르고 기준 휴무일을 선택하면 끝입니다.</p>
+        <h3>이번 달 짝수일 홀수일 휴무는 어떻게 알 수 있나요?</h3>
+        <p>격일 근무는 한 달 동안 같은 홀수일이나 짝수일에만 쉬고, 달이 바뀌면 휴무일의 홀짝도 바뀝니다. 계산기 위쪽에 '이번 달: 홀수일 휴무', '다음 달: 짝수일 휴무 (1월 2일 토)'처럼 자동으로 표시됩니다.</p>
+        <h3>2근 1휴, 3근 1휴도 계산되나요?</h3>
+        <p>네. '2근 1휴(3일 주기)'는 쉬는 날부터 3일마다, '3근 1휴(4일 주기)'는 4일마다 쉬는 날이 반복되도록 계산합니다.</p>
+        <h3>부모님께 휴무일을 쉽게 보여 주려면?</h3>
+        <p>근무 주기와 기준 휴무일을 고른 뒤 '가족 링크 복사'를 누르고 카카오톡으로 보내면, 받는 분은 설정 없이 링크를 누르는 순간 오늘 휴무인지 바로 볼 수 있습니다.</p>
+        <h3>왕글씨 휴무일 계산기는 무료인가요?</h3>
+        <p>네. 회원가입·로그인·광고 없이 무료로 쓰는 계산기입니다.</p>
+      </div>
+    </details>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var DAY_MS = 86400000;
+  var WEEK_KR = ['일', '월', '화', '수', '목', '금', '토'];
+  var STORAGE_KEY = 'shiftOffCalc.v1';
+  var VALID_TYPES = { 2: true, 3: true, 4: true };
+
+  /* ---------- date helpers (UTC day numbers: no DST/timezone drift) ---------- */
+  function dayNum(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / DAY_MS); }
+  function partsFromDayNum(n) {
+    var dt = new Date(n * DAY_MS);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), w: dt.getUTCDay() };
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function toISO(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { y: y, m: mo, d: d };
+  }
+  function todayParts() {
+    var now = new Date();
+    return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+  }
+  function todayDayNum() {
+    var t = todayParts();
+    return dayNum(t.y, t.m, t.d);
+  }
+  function fmtMD(n) {
+    var p = partsFromDayNum(n);
+    return (p.m) + '월 ' + p.d + '일 (' + WEEK_KR[p.w] + ')';
+  }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+
+  /* ---------- core logic ---------- */
+  function isOff(dayNumVal, startNum, cycle) {
+    var diff = dayNumVal - startNum;
+    return ((diff % cycle) + cycle) % cycle === 0;
+  }
+  // 휴무 규칙(주기) 정보: { firstOffDay, ruleText }
+  function monthInfo(y, m, startNum, cycle) {
+    var total = daysInMonth(y, m);
+    var firstNum = dayNum(y, m, 1);
+    var offDays = [];
+    for (var d = 1; d <= total; d++) {
+      if (isOff(firstNum + d - 1, startNum, cycle)) offDays.push(d);
+    }
+    var ruleText;
+    if (cycle === 2 && offDays.length && offDays[0] <= 2) {
+      ruleText = (offDays[0] === 1 ? '홀수일' : '짝수일') + ' 휴무';
+    } else {
+      var shown = offDays.slice(0, 3).map(function (d) { return d + '일'; }).join('·');
+      ruleText = shown + (offDays.length > 3 ? ' …' : '') + ' 휴무';
+    }
+    return { offDays: offDays, firstOffDay: offDays.length ? offDays[0] : null, ruleText: ruleText };
+  }
+
+  /* ---------- state ---------- */
+  var state = { type: 2, start: '', label: '' };
+  var familyMode = false;
+  var viewY = 0, viewM = 0;
+  var today = null, todayNum = 0;
+
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return null;
+      var t = parseInt(o.type, 10);
+      var sp = parseISO(o.start);
+      if (!VALID_TYPES[t] || !sp) return null;
+      var lb = typeof o.label === 'string' ? o.label.slice(0, 12) : '';
+      return { type: t, start: toISO(sp.y, sp.m, sp.d), label: lb };
+    } catch (e) { return null; }
+  }
+  function saveState() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function readParams() {
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return null; }
+    var hasAny = q.has('type') || q.has('start') || q.has('label');
+    if (!hasAny) return null;
+    var out = {};
+    var t = parseInt(q.get('type'), 10);
+    if (VALID_TYPES[t]) out.type = t;
+    var sp = parseISO(q.get('start'));
+    if (sp) out.start = toISO(sp.y, sp.m, sp.d);
+    if (q.has('label')) {
+      var lb = (q.get('label') || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12);
+      out.label = lb;
+    }
+    return out;
+  }
+
+  function initState() {
+    today = todayParts();
+    todayNum = dayNum(today.y, today.m, today.d);
+    var todayISO = toISO(today.y, today.m, today.d);
+    var params = readParams();
+    var saved = readSaved();
+    var firstVisit = false;
+
+    if (params) {
+      familyMode = true;
+      state.type = params.type || (saved && saved.type) || 2;
+      state.start = params.start || (saved && saved.start) || todayISO;
+      state.label = (params.label !== undefined) ? params.label : '';
+      saveState();
+    } else if (saved) {
+      state.type = saved.type;
+      state.start = saved.start;
+      state.label = saved.label || '';
+    } else {
+      firstVisit = true;
+      state.type = 2;
+      state.start = todayISO;
+      state.label = '';
+    }
+    viewY = today.y;
+    viewM = today.m;
+    return firstVisit;
+  }
+
+  /* ---------- DOM ---------- */
+  function $(id) { return document.getElementById(id); }
+  var elTodayCard = $('todayCard'), elTodayDate = $('todayDate'), elTodayStatus = $('todayStatus'),
+      elTodaySub = $('todaySub'), elNextOff = $('nextOff'),
+      elRuleThis = $('ruleThisMonth'), elRuleNext = $('ruleNextMonth'),
+      elWeek = $('weekStrip'), elCalTitle = $('calTitle'), elCalRule = $('calRule'), elCalDays = $('calDays'),
+      elSettings = $('settings'), elStart = $('startDate'), elLabel = $('labelInput'),
+      elFamilyChip = $('familyChip'), elCopyBtn = $('copyLinkBtn'), elLinkBox = $('linkBox'), elLinkInput = $('linkInput'),
+      elToast = $('toast'), elToggleBtn = $('toggleSettingsBtn');
+  var typeBtns = Array.prototype.slice.call(document.querySelectorAll('.type-btn'));
+
+  function startNum() {
+    var sp = parseISO(state.start) || today;
+    return dayNum(sp.y, sp.m, sp.d);
+  }
+
+  /* ---------- render ---------- */
+  function renderToday() {
+    var off = isOff(todayNum, startNum(), state.type);
+    elTodayCard.classList.toggle('is-off', off);
+    elTodayCard.classList.toggle('is-work', !off);
+    elTodayDate.textContent = '오늘 (' + (today.m) + '월 ' + today.d + '일 ' + WEEK_KR[partsFromDayNum(todayNum).w] + ')';
+    if (off) {
+      elTodayStatus.textContent = '쉬는 날';
+      elTodaySub.textContent = '(휴무)';
+    } else {
+      elTodayStatus.textContent = '근무일';
+      elTodaySub.textContent = '(일하는 날)';
+    }
+    // next off day (strictly after today)
+    var nextDelta = 0;
+    var sN = startNum();
+    for (var i = 1; i <= state.type; i++) {
+      if (isOff(todayNum + i, sN, state.type)) { nextDelta = i; break; }
+    }
+    if (!nextDelta) nextDelta = state.type;
+    var when = nextDelta === 1 ? '내일' : nextDelta + '일 뒤';
+    elNextOff.textContent = '다음 쉬는 날: ' + fmtMD(todayNum + nextDelta) + ' · ' + when;
+  }
+
+  function nextMonthYM(y, m) { return m === 12 ? { y: y + 1, m: 1 } : { y: y, m: m + 1 }; }
+
+  function renderRules() {
+    var sN = startNum(), cy = state.type;
+    var thisInfo = monthInfo(today.y, today.m, sN, cy);
+    var nm = nextMonthYM(today.y, today.m);
+    var nextInfo = monthInfo(nm.y, nm.m, sN, cy);
+    elRuleThis.textContent = '이번 달(' + today.m + '월): ' + thisInfo.ruleText;
+    var nextDate = '';
+    if (nextInfo.firstOffDay) {
+      var fn = dayNum(nm.y, nm.m, nextInfo.firstOffDay);
+      nextDate = ' (' + nm.m + '월\u00a0' + nextInfo.firstOffDay + '일\u00a0' + WEEK_KR[partsFromDayNum(fn).w] + ')';
+    }
+    elRuleNext.textContent = '다음 달(' + nm.m + '월): ' + nextInfo.ruleText + nextDate;
+  }
+
+  function renderWeek() {
+    var sN = startNum();
+    var html = '';
+    for (var i = 0; i < 7; i++) {
+      var n = todayNum + i;
+      var p = partsFromDayNum(n);
+      var off = isOff(n, sN, state.type);
+      var cls = 'week-day' + (off ? ' is-off' : '') + (i === 0 ? ' is-today' : '') + (p.w === 0 ? ' is-sun' : '') + (p.w === 6 ? ' is-sat' : '');
+      var wd = i === 0 ? '<span class="wd today-tag">오늘</span>' : '<span class="wd">' + WEEK_KR[p.w] + '</span>';
+      html += '<div class="' + cls + '" aria-label="' + (p.m) + '월 ' + p.d + '일 ' + WEEK_KR[p.w] + '요일 ' + (off ? '휴무' : '근무') + '">' +
+        wd + '<div class="wn">' + p.d + '</div><div class="ws">' + (off ? '휴무' : '근무') + '</div></div>';
+    }
+    elWeek.innerHTML = html;
+  }
+
+  function renderCalendar() {
+    var sN = startNum(), cy = state.type;
+    var info = monthInfo(viewY, viewM, sN, cy);
+    elCalTitle.textContent = viewY + '년 ' + viewM + '월';
+    elCalRule.textContent = '이 달: ' + info.ruleText;
+    var firstDow = new Date(Date.UTC(viewY, viewM - 1, 1)).getUTCDay();
+    var total = daysInMonth(viewY, viewM);
+    var offSet = {};
+    info.offDays.forEach(function (d) { offSet[d] = true; });
+    var html = '';
+    for (var b = 0; b < firstDow; b++) html += '<div class="cal-cell" aria-hidden="true"></div>';
+    for (var d = 1; d <= total; d++) {
+      var dow = (firstDow + d - 1) % 7;
+      var off = !!offSet[d];
+      var isToday = (viewY === today.y && viewM === today.m && d === today.d);
+      var cls = 'cal-cell' + (off ? ' off' : '') + (isToday ? ' today' : '') + (dow === 0 ? ' sun' : '') + (dow === 6 ? ' sat' : '');
+      var aria = viewM + '월 ' + d + '일 ' + WEEK_KR[dow] + '요일' + (off ? ' 휴무' : ' 근무') + (isToday ? ' 오늘' : '');
+      html += '<div class="' + cls + '" role="gridcell" aria-label="' + aria + '"><span class="cal-num">' + d + '</span></div>';
+    }
+    elCalDays.innerHTML = html;
+  }
+
+  function renderSettings() {
+    typeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-type'), 10) === state.type));
+    });
+    if (elStart.value !== state.start) elStart.value = state.start;
+    if (elLabel.value !== state.label) elLabel.value = state.label;
+    if (familyMode && state.label) {
+      elFamilyChip.textContent = state.label + ' 휴무표';
+      elFamilyChip.hidden = false;
+    } else if (familyMode) {
+      elFamilyChip.textContent = '우리 가족 휴무표';
+      elFamilyChip.hidden = false;
+    } else {
+      elFamilyChip.hidden = true;
+      elFamilyChip.textContent = '';
+    }
+    if (familyMode) {
+      elSettings.hidden = true;
+      if (!elSettings.open) elToggleBtn.hidden = false;
+    } else {
+      elSettings.hidden = false;
+      elToggleBtn.hidden = true;
+    }
+  }
+
+  function renderAll() {
+    renderToday();
+    renderRules();
+    renderWeek();
+    renderCalendar();
+    renderSettings();
+  }
+
+  /* ---------- interactions ---------- */
+  function setType(t) {
+    if (!VALID_TYPES[t]) return;
+    state.type = t;
+    saveState();
+    renderAll();
+  }
+  function setStart(iso) {
+    var sp = parseISO(iso);
+    if (!sp) return;
+    state.start = toISO(sp.y, sp.m, sp.d);
+    saveState();
+    renderAll();
+  }
+  function setLabel(v) {
+    state.label = String(v || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12);
+    saveState();
+    renderSettings();
+  }
+
+  function buildFamilyUrl() {
+    var base = window.location.origin + window.location.pathname;
+    var q = new URLSearchParams();
+    q.set('type', String(state.type));
+    q.set('start', state.start);
+    if (state.label) q.set('label', state.label);
+    return base + '?' + q.toString();
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    elToast.textContent = msg;
+    elToast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2800);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyFamilyLink() {
+    var url = buildFamilyUrl();
+    elLinkInput.value = url;
+    elLinkBox.hidden = false;
+    var done = function () { showToast('가족 링크를 복사했어요! 카톡에 붙여넣으세요'); };
+    var fail = function () { showToast('링크를 아래 칸에 만들었어요. 길게 눌러 복사하세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () {
+        if (fallbackCopy(url)) { done(); } else { fail(); }
+      });
+    } else {
+      if (fallbackCopy(url)) { done(); } else { fail(); }
+    }
+  }
+
+  function bind() {
+    typeBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setType(parseInt(b.getAttribute('data-type'), 10)); });
+    });
+    elStart.addEventListener('change', function () { setStart(elStart.value); });
+    elStart.addEventListener('input', function () { if (parseISO(elStart.value)) setStart(elStart.value); });
+    elLabel.addEventListener('input', function () { setLabel(elLabel.value); });
+    elLabel.addEventListener('change', function () { setLabel(elLabel.value); });
+    $('prevMonth').addEventListener('click', function () {
+      if (viewM === 1) { viewY -= 1; viewM = 12; } else { viewM -= 1; }
+      renderCalendar();
+    });
+    $('nextMonth').addEventListener('click', function () {
+      if (viewM === 12) { viewY += 1; viewM = 1; } else { viewM += 1; }
+      renderCalendar();
+    });
+    elCopyBtn.addEventListener('click', copyFamilyLink);
+    elToggleBtn.addEventListener('click', function () {
+      elSettings.hidden = false;
+      elSettings.open = true;
+      elToggleBtn.hidden = true;
+      try { elSettings.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    });
+    elSettings.addEventListener('toggle', function () {
+      if (familyMode) elToggleBtn.hidden = !(!elSettings.hidden && !elSettings.open);
+    });
+  }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    var firstVisit = initState();
+    bind();
+    renderAll();
+    // 첫 방문(저장된 설정 없음)에는 설정을 펼쳐 보여 주고, 저장된 설정이 있으면 접어 둔다.
+    if (!familyMode) elSettings.open = !!firstVisit;
+    // PWA offline cache
+    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+    // expose for tests
+    window.ShiftOffCalc = {
+      dayNum: dayNum, partsFromDayNum: partsFromDayNum, parseISO: parseISO,
+      isOff: isOff, monthInfo: monthInfo, buildFamilyUrl: buildFamilyUrl,
+      getState: function () { return { type: state.type, start: state.start, label: state.label, familyMode: familyMode }; }
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>
