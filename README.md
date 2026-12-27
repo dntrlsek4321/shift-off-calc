@@ -3,8 +3,8 @@
 경비원 격일(2일 주기)·2근 1휴(3일 주기)·3근 1휴(4일 주기) 근무자의 쉬는 날을
 아주 큰 글씨로 바로 보여 주는 한국어 무료 웹/PWA (의존성 0, 지출 0원).
 
-- 라이브: https://dntrlsek4321.github.io/shift-off-calc/
-- 아버지용 가족 링크: https://dntrlsek4321.github.io/shift-off-calc/?type=2&start=2026-12-27&label=아버지
+- 라이브: https://sleepspacelab.kr/shift-off-calc/ (GitHub Pages 프로젝트 사이트 `dntrlsek4321.github.io/shift-off-calc/`는 계정 CNAME 때문에 이 주소로 301 연결)
+- 아버지용 가족 링크: https://sleepspacelab.kr/shift-off-calc/?type=2&start=2026-12-27&label=아버지
 
 ## 핵심 기능
 
