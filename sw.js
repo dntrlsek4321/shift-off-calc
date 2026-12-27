@@ -1,11 +1,13 @@
 /* 왕글씨 휴무일 계산기 — offline cache (version bump on content change)
+ * v3 (2026-12-27): 진단 카드 모듈 share-card.js를 캐시 목록에 추가 ('달력 이미지로 저장·공유').
  * v2 (2026-12-27): network-first — 온라인이면 항상 새 index.html을 받고, 오프라인일 때만 캐시를 쓴다.
  *                  이전 cache-first(v1)는 캐시 이름을 올리기 전까지 설치 사용자에게 옛 화면을 계속 보여 줬다.
  */
-var CACHE = 'shift-off-calc-v2';
+var CACHE = 'shift-off-calc-v3';
 var ASSETS = [
   './',
   './index.html',
+  './share-card.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

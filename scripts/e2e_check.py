@@ -22,6 +22,7 @@ import os
 import sys
 import threading
 import urllib.parse
+import urllib.request
 
 from playwright.sync_api import sync_playwright
 
@@ -125,6 +126,7 @@ def new_page(browser, base: str):
         has_touch=True,
         locale="ko-KR",
         timezone_id="Asia/Seoul",
+        accept_downloads=True,
         permissions=["clipboard-read", "clipboard-write"],
     )
     page = ctx.new_page()
@@ -152,6 +154,41 @@ def screenshot(page, shots_dir: str, name: str) -> None:
     os.makedirs(shots_dir, exist_ok=True)
     page.screenshot(path=os.path.join(shots_dir, name), full_page=False)
     page.screenshot(path=os.path.join(shots_dir, name.replace(".png", "_full.png")), full_page=True)
+
+
+def png_size(data: bytes):
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+CARD_META_JS = r"""
+() => {
+  const r = ShareCard.render('shift', ShiftOffCalc.buildShiftCardData(), { lang: 'ko' });
+  const m = r.model, l = r.layout;
+  return {
+    value: m.value, valueLabel: m.valueLabel, subject: m.subject, title: m.title,
+    pill: m.pill ? m.pill.text : null,
+    metrics: m.metrics, actions: m.actions,
+    filename: m.filename, shareTitle: m.shareTitle, shareText: m.shareText,
+    offCount: Object.keys(m.visual.calendar.offMap).length,
+    warnings: l.warnings, truncated: l.texts.filter(t => t.truncated).map(t => t.name),
+    w: r.canvas.width, h: r.canvas.height,
+  };
+}
+"""
+
+
+def card_meta(page) -> dict:
+    return page.evaluate(CARD_META_JS)
+
+
+def save_download(dl, shots_dir: str, name: str) -> bytes:
+    os.makedirs(shots_dir, exist_ok=True)
+    path = os.path.join(shots_dir, name)
+    dl.save_as(path)
+    with open(path, "rb") as fh:
+        return fh.read()
 
 
 def main() -> int:
@@ -350,6 +387,145 @@ def main() -> int:
         layout_check(page, "T7 type6 family")
         check(len(errors) == 0, f"[T7] console errors: {errors}")
         ctx.close()
+
+        # ---------------- T8: 공유용 진단 카드 ('달력 이미지로 저장·공유') ----------------
+        print("[T8] share card button → 1080×1080 canvas / download")
+        card_cases = [
+            # tag, query, expected value / nextOff metric / next-month rule / cycle / off count
+            ("type2", "?type=2&start=2026-12-27", "휴무 16일", "12월 29일", "짝수일 휴무", "격일", 16),
+            ("type3", "?type=3&start=2026-12-27", "휴무 10일", "12월 30일", "2일·5일·8일 … 휴무", "2근1휴", 10),
+            ("type4", "?type=4&start=2026-12-27", "휴무 8일", "12월 31일", "4일·8일·12일 … 휴무", "3근1휴", 8),
+            ("type6", "?type=6&start=2026-12-27", "휴무 10일", "12월 28일", "2·3일, 8·9일 … 휴무", "4근2휴", 10),
+        ]
+        for tag, qs, exp_value, exp_next, exp_rule, exp_cycle, exp_cnt in card_cases:
+            ctx, page, errors = new_page(browser, base)
+            goto(page, base + qs)
+            btn = page.locator("#shiftCardBtn")
+            check(btn.count() == 1 and btn.is_visible(), f"[T8 {tag}] share button visible")
+            check(txt(page, "#shiftCardBtn") == "달력 이미지로 저장·공유", f"[T8 {tag}] button label '{txt(page, '#shiftCardBtn')}'")
+            box = btn.bounding_box()
+            check(box is not None and box["height"] >= 44 and box["width"] >= 200, f"[T8 {tag}] button size ≥44px ({box})")
+            meta = card_meta(page)
+            check(meta["w"] == 1080 and meta["h"] == 1080, f"[T8 {tag}] canvas 1080×1080 ({meta['w']}×{meta['h']})")
+            check(meta["warnings"] == [], f"[T8 {tag}] layout warnings 0: {meta['warnings']}")
+            check(meta["truncated"] == [], f"[T8 {tag}] truncated 0: {meta['truncated']}")
+            check(meta["value"] == exp_value, f"[T8 {tag}] value '{meta['value']}' vs '{exp_value}'")
+            check(meta["metrics"][0]["value"] == exp_next, f"[T8 {tag}] next off metric '{meta['metrics'][0]['value']}' vs '{exp_next}'")
+            check(meta["metrics"][1]["value"] == exp_rule, f"[T8 {tag}] next rule metric '{meta['metrics'][1]['value']}' vs '{exp_rule}'")
+            check(meta["metrics"][2]["value"] == exp_cycle, f"[T8 {tag}] cycle metric '{meta['metrics'][2]['value']}' vs '{exp_cycle}'")
+            check(meta["offCount"] == exp_cnt, f"[T8 {tag}] off days {meta['offCount']} vs {exp_cnt}")
+            check(meta["pill"] == "오늘 12월 27일 (일) · 휴무", f"[T8 {tag}] today pill '{meta['pill']}'")
+            check(meta["filename"] == "sleepspacelab-shift-202612.png", f"[T8 {tag}] filename '{meta['filename']}'")
+            with page.expect_download(timeout=15000) as dl_info:
+                btn.click()
+            dl = dl_info.value
+            check(dl.suggested_filename == "sleepspacelab-shift-202612.png", f"[T8 {tag}] download filename '{dl.suggested_filename}'")
+            raw = save_download(dl, args.shots, f"card_{tag}.png")
+            check(len(raw) > 20000, f"[T8 {tag}] downloaded PNG size {len(raw)}")
+            check(png_size(raw) == (1080, 1080), f"[T8 {tag}] downloaded PNG 1080×1080 ({png_size(raw)})")
+            page.wait_for_timeout(120)
+            check(page.evaluate("document.getElementById('shiftCardBtn').disabled") is False, f"[T8 {tag}] button re-enabled")
+            check("저장했어요" in txt(page, "#toast"), f"[T8 {tag}] toast '{txt(page, '#toast')}'")
+            layout_check(page, f"T8 {tag}")
+            check(len(errors) == 0, f"[T8 {tag}] console errors: {errors}")
+            ctx.close()
+
+        # 달력에서 다른 달(2027년 1월)을 본 상태에서 누르면 그 달 카드가 만들어진다
+        ctx, page, errors = new_page(browser, base)
+        goto(page, base + "?type=2&start=2026-12-27&label=" + urllib.parse.quote("아버지"))
+        check(txt(page, "#familyChip") == "아버지 휴무표" and not page.locator("#settings").is_visible(), "[T8 month] family mode hides settings")
+        check(page.locator("#shiftCardBtn").is_visible(), "[T8 month] share button visible in family mode")
+        page.click("#nextMonth")
+        check(txt(page, "#calTitle") == "2027년 1월", f"[T8 month] cal title '{txt(page, '#calTitle')}'")
+        meta = card_meta(page)
+        check(meta["value"] == "휴무 15일" and meta["offCount"] == 15, f"[T8 month] Jan card value '{meta['value']}' / off {meta['offCount']}")
+        check(meta["valueLabel"] == "2027년 1월 · 짝수일 휴무", f"[T8 month] valueLabel '{meta['valueLabel']}'")
+        check(meta["pill"] is None, f"[T8 month] no today pill for another month: {meta['pill']}")
+        check(meta["metrics"][0]["value"] == "12월 29일", f"[T8 month] next off metric '{meta['metrics'][0]['value']}'")
+        check(meta["shareTitle"] == "1월 휴무일 달력 · 아버지", f"[T8 month] shareTitle '{meta['shareTitle']}'")
+        check(meta["warnings"] == [] and meta["truncated"] == [], f"[T8 month] warnings {meta['warnings']} truncated {meta['truncated']}")
+        with page.expect_download(timeout=15000) as dl_info:
+            page.click("#shiftCardBtn")
+        check(dl_info.value.suggested_filename == "sleepspacelab-shift-202701.png", f"[T8 month] download filename '{dl_info.value.suggested_filename}'")
+        raw = save_download(dl_info.value, args.shots, "card_202701_label.png")
+        check(png_size(raw) == (1080, 1080), f"[T8 month] PNG 1080×1080 ({png_size(raw)})")
+        layout_check(page, "T8 month")
+        check(len(errors) == 0, f"[T8 month] console errors: {errors}")
+        ctx.close()
+
+        # 4주기 × 12개월 전부 카드 렌더 경고 0 (달력에서 한 달씩 넘기며 실제 데이터로 검사)
+        ctx, page, errors = new_page(browser, base)
+        sweep_bad = []
+        for ty in (2, 3, 4, 6):
+            goto(page, base + f"?type={ty}&start=2026-12-27")
+            for k in range(12):
+                meta = card_meta(page)
+                if meta["warnings"] or meta["truncated"] or meta["w"] != 1080 or meta["h"] != 1080:
+                    sweep_bad.append((ty, k, meta["warnings"], meta["truncated"]))
+                if k < 11:
+                    page.click("#nextMonth")
+        check(sweep_bad == [], f"[T8 sweep] 4주기 × 12개월 경고 0: {sweep_bad[:4]}")
+        layout_check(page, "T8 sweep")
+        check(len(errors) == 0, f"[T8 sweep] console errors: {errors}")
+        ctx.close()
+
+        # Android Chrome 처럼 navigator.share({files})가 있으면 공유 시트로 PNG 1장을 넘긴다
+        ctx, page, errors = new_page(browser, base)
+        goto(page, base + "?type=6&start=2026-12-27")
+        page.evaluate("""() => {
+            window.__shared = null;
+            Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+            Object.defineProperty(navigator, 'share', { configurable: true, value: (p) => {
+                const f = p.files && p.files[0];
+                window.__shared = { count: p.files.length, name: f && f.name, type: f && f.type, size: f && f.size, title: p.title, text: p.text };
+                return Promise.resolve();
+            }});
+        }""")
+        page.click("#shiftCardBtn")
+        page.wait_for_function("window.__shared !== null")
+        shared = page.evaluate("window.__shared")
+        check(shared["count"] == 1 and shared["type"] == "image/png" and shared["size"] > 20000, f"[T8 share] payload PNG File 1개: {shared}")
+        check(shared["name"] == "sleepspacelab-shift-202612.png", f"[T8 share] payload filename '{shared['name']}'")
+        check(shared["title"] == "12월 휴무일 달력", f"[T8 share] payload title '{shared['title']}'")
+        check("12월 휴무 10일" in (shared["text"] or ""), f"[T8 share] payload text '{shared['text']}'")
+        check(len(errors) == 0, f"[T8 share] console errors: {errors}")
+        ctx.close()
+
+        # 카톡 인앱 웹뷰(아이폰) → '길게 눌러 저장' 안내 모달 + 대신 다운로드
+        ua_kakao = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 "
+                    "(KHTML, like Gecko) Mobile/15E148 KAKAOTALK 10.4.5")
+        ctx = browser.new_context(
+            viewport={"width": 360, "height": 800}, device_scale_factor=2, is_mobile=True, has_touch=True,
+            locale="ko-KR", timezone_id="Asia/Seoul", accept_downloads=True, user_agent=ua_kakao,
+        )
+        page = ctx.new_page()
+        errors = []
+        page.on("console", lambda m: errors.append(f"console:{m.text}") if m.type == "error" else None)
+        page.on("pageerror", lambda e: errors.append(f"pageerror:{e}"))
+        page.clock.install(time=FIXED_NOW)
+        goto(page, base + "?type=6&start=2026-12-27")
+        page.click("#shiftCardBtn")
+        page.wait_for_selector("#sharecard-guide-overlay .scg-img")
+        guide = page.evaluate("""() => {
+            const o = document.getElementById('sharecard-guide-overlay');
+            const img = o.querySelector('.scg-img');
+            return { title: o.querySelector('.scg-title').textContent, imgPrefix: img.src.slice(0, 22), btns: [...o.querySelectorAll('button')].map(b => b.textContent) };
+        }""")
+        check(guide["title"] == "이미지 저장 방법" and guide["imgPrefix"] == "data:image/png;base64,", f"[T8 webview] guide modal {guide}")
+        page.wait_for_function("document.querySelector('#sharecard-guide-overlay .scg-img').naturalWidth > 0")
+        check(page.evaluate("document.querySelector('#sharecard-guide-overlay .scg-img').naturalWidth") == 1080, "[T8 webview] guide image 1080px")
+        with page.expect_download(timeout=15000) as dl_info:
+            page.click("#sharecard-guide-overlay .scg-btn-primary")
+        check(dl_info.value.suggested_filename == "sleepspacelab-shift-202612.png", f"[T8 webview] modal download filename '{dl_info.value.suggested_filename}'")
+        page.click("#sharecard-guide-overlay .scg-btn-ghost")
+        check(page.evaluate("!document.getElementById('sharecard-guide-overlay')"), "[T8 webview] guide modal closed")
+        check(len(errors) == 0, f"[T8 webview] console errors: {errors}")
+        ctx.close()
+
+        # 서비스 워커 캐시 v3 + share-card.js 캐시 목록
+        with urllib.request.urlopen(base + "sw.js", timeout=15) as r:
+            sw_js = r.read().decode("utf-8", "replace")
+        check("shift-off-calc-v3" in sw_js and "./share-card.js" in sw_js, "[T8 sw] cache v3 + share-card.js in SW")
 
         browser.close()
 
