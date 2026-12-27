@@ -312,6 +312,45 @@ def main() -> int:
             check(ok_sw, "[T6] service worker registered")
         ctx.close()
 
+        # ---------------- T7: 4근2휴(6일 주기) + 날짜 비우기 복구 + 잘못된 파라미터 ----------------
+        ctx, page, errors = new_page(browser, base)
+        goto(page, base)
+        check(page.locator(".type-btn[data-type='6']").count() == 1, "[T7] 4근2휴 button present")
+        page.click('.type-btn[data-type="6"]')
+        check(page.get_attribute('.type-btn[data-type="6"]', "aria-pressed") == "true", "[T7] type 6 pressed")
+        check(txt(page, "#ruleThisMonth") == "이번 달(12월): 3·4일, 9·10일, 15·16일 … 휴무", f"[T7] type6 rule this '{txt(page, '#ruleThisMonth')}'")
+        check(txt(page, "#ruleNextMonth") == "다음 달(1월): 2·3일, 8·9일, 14·15일 … 휴무 (1월 2일 토)", f"[T7] type6 rule next '{txt(page, '#ruleNextMonth')}'")
+        check(txt(page, "#todayStatus") == "쉬는 날" and "12월 28일" in txt(page, "#nextOff") and "내일" in txt(page, "#nextOff"), f"[T7] type6 today/next '{txt(page, '#todayStatus')}' / '{txt(page, '#nextOff')}'")
+        check("휴무" in page.locator("#weekStrip > *").nth(1).inner_text(), "[T7] type6 tomorrow (12-28) off in strip")
+        check("근무" in page.locator("#weekStrip > *").nth(2).inner_text(), "[T7] type6 12-29 work in strip")
+        check(page.locator("#calDays .cal-cell.off").count() == 10, f"[T7] type6 Dec off cells {page.locator('#calDays .cal-cell.off').count()}")
+        check("첫째 날" in txt(page, "#startHint"), f"[T7] type6 start hint '{txt(page, '#startHint')[:40]}'")
+        layout_check(page, "T7 type6")
+        # 날짜 입력을 비우면 화면 값이 기준일로 되돌아오고 안내 토스트가 뜬다 (화면·계산 불일치 방지)
+        page.fill("#startDate", "")
+        page.wait_for_timeout(150)
+        check(page.input_value("#startDate") == "2026-12-27", f"[T7] cleared date restored: '{page.input_value('#startDate')}'")
+        check("다시" in txt(page, "#toast"), f"[T7] cleared date toast '{txt(page, '#toast')}'")
+        check(page.evaluate("window.ShiftOffCalc.getState().start") == "2026-12-27", "[T7] state start kept")
+        check(len(errors) == 0, f"[T7] console errors: {errors}")
+        ctx.close()
+
+        # 잘못된 파라미터(?type=9)는 가족 링크로 보지 않는다
+        ctx, page, errors = new_page(browser, base)
+        goto(page, base + "?type=9")
+        check(page.evaluate("window.ShiftOffCalc.getState().familyMode") is False, "[T7] invalid ?type=9 not family mode")
+        check(page.locator("#settings").is_visible(), "[T7] invalid ?type=9 keeps settings visible")
+        ctx.close()
+
+        # 4근2휴 가족 링크도 그대로 동작한다
+        ctx, page, errors = new_page(browser, base)
+        goto(page, base + "?type=6&start=2026-12-27&label=" + urllib.parse.quote("아버지"))
+        check(txt(page, "#familyChip") == "아버지 휴무표" and not page.locator("#settings").is_visible(), "[T7] type6 family link mode")
+        check(txt(page, "#ruleThisMonth") == "이번 달(12월): 3·4일, 9·10일, 15·16일 … 휴무", f"[T7] type6 family rule '{txt(page, '#ruleThisMonth')}'")
+        layout_check(page, "T7 type6 family")
+        check(len(errors) == 0, f"[T7] console errors: {errors}")
+        ctx.close()
+
         browser.close()
 
     if srv:

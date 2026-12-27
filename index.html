@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>왕글씨 휴무일 계산기 — 경비원 격일·2근1휴 휴무 달력</title>
-<meta name="description" content="경비원 격일(2일 주기)·2근 1휴·3근 1휴 근무자의 쉬는 날을 왕글씨로 바로 보여 주는 무료 휴무일 계산기. 오늘 휴무 여부, 이번 달 홀수일·짝수일 휴무, 다음 달 휴무, 가족 링크 복사까지 한 화면에.">
-<meta name="keywords" content="경비원 격일 휴무 달력, 왕글씨 휴무일 계산기, 이번 달 짝수일 홀수일 휴무, 2근1휴 휴무일, 3근1휴 휴무일, 교대근무 휴무 계산기">
+<meta name="description" content="경비원 격일·2근 1휴·3근 1휴·4근 2휴 근무자의 쉬는 날을 큰 글씨로 보여 주는 무료 휴무일 계산기. 오늘 휴무 여부, 이번 달과 다음 달 휴무, 월간 달력, 가족 링크 복사까지 한 화면에.">
+<meta name="keywords" content="경비원 격일 휴무 달력, 왕글씨 휴무일 계산기, 이번 달 짝수일 홀수일 휴무, 2근1휴 휴무일, 3근1휴 휴무일, 4근2휴 휴무일, 교대근무 휴무 계산기">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#166534">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,14 +17,14 @@
 <meta property="og:site_name" content="왕글씨 휴무일 계산기">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="왕글씨 휴무일 계산기 — 오늘 쉬는 날? 한눈에!">
-<meta property="og:description" content="경비원 격일·2근 1휴·3근 1휴 근무자의 쉬는 날을 큰 글씨로 바로. 이번 달 홀수일·짝수일 휴무 자동 계산, 가족 링크 복사로 부모님께 카톡 전송.">
+<meta property="og:description" content="경비원 격일·2근 1휴·3근 1휴·4근 2휴 근무자의 쉬는 날을 큰 글씨로 바로. 이번 달과 다음 달 휴무 자동 계산, 가족 링크 복사로 부모님께 카톡 전송.">
 <meta property="og:image" content="https://sleepspacelab.kr/shift-off-calc/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="왕글씨 휴무일 계산기 — 오늘 쉬는 날? 한눈에!">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="왕글씨 휴무일 계산기 — 오늘 쉬는 날? 한눈에!">
-<meta name="twitter:description" content="경비원 격일·2근 1휴·3근 1휴 근무자의 쉬는 날을 큰 글씨로 바로. 가족 링크 복사로 부모님께 카톡 전송.">
+<meta name="twitter:description" content="경비원 격일·2근 1휴·3근 1휴·4근 2휴 근무자의 쉬는 날을 큰 글씨로 바로. 가족 링크 복사로 부모님께 카톡 전송.">
 <meta name="twitter:image" content="https://sleepspacelab.kr/shift-off-calc/og-image.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -35,7 +35,7 @@
   "@type": "WebApplication",
   "name": "왕글씨 휴무일 계산기",
   "url": "https://sleepspacelab.kr/shift-off-calc/",
-  "description": "경비원 격일(2일 주기)·2근 1휴(3일 주기)·3근 1휴(4일 주기) 근무자의 쉬는 날을 큰 글씨로 보여 주는 무료 휴무일 계산기. 오늘 휴무 여부, 이번 달과 다음 달의 홀수일·짝수일 휴무, 월간 달력, 가족 링크 복사 기능을 제공합니다.",
+  "description": "경비원 격일(2일 주기)·2근 1휴(3일 주기)·3근 1휴(4일 주기)·4근 2휴(6일 주기) 근무자의 쉬는 날을 큰 글씨로 보여 주는 무료 휴무일 계산기. 오늘 휴무 여부, 이번 달과 다음 달의 휴무 규칙, 월간 달력, 가족 링크 복사 기능을 제공합니다.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "browserRequirements": "HTML5 / JavaScript",
@@ -44,7 +44,7 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
     "오늘 휴무 여부 초대형 표시",
-    "격일(2일 주기)·2근 1휴(3일 주기)·3근 1휴(4일 주기) 계산",
+    "격일(2일 주기)·2근 1휴(3일 주기)·3근 1휴(4일 주기)·4근 2휴(6일 주기, 이틀 연속 휴무) 계산",
     "이번 달·다음 달 홀수일·짝수일 휴무 자동 안내",
     "앞으로 7일 휴무 표시와 월간 달력",
     "가족 링크 복사 (설정 없이 바로 보기)"
@@ -74,10 +74,10 @@
     },
     {
       "@type": "Question",
-      "name": "2근 1휴, 3근 1휴도 계산되나요?",
+      "name": "2근 1휴, 3근 1휴, 4근 2휴도 계산되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네. '2근 1휴(3일 주기)'는 쉬는 날부터 3일마다, '3근 1휴(4일 주기)'는 4일마다 쉬는 날이 반복되도록 계산합니다."
+        "text": "네. '2근 1휴(3일 주기)'는 쉬는 날부터 3일마다, '3근 1휴(4일 주기)'는 4일마다 쉬는 날이 반복되도록 계산합니다. '4근 2휴(6일 주기)'는 쉬는 날 이틀이 연속으로 이어지고, 그 이틀 중 첫째 날을 기준 휴무일로 고르면 6일마다 이틀씩 쉬는 날이 반복됩니다."
       }
     },
     {
@@ -428,7 +428,7 @@
   }
   .type-btns {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
   .type-btn {
@@ -647,6 +647,7 @@
             <button type="button" class="type-btn" data-type="2" aria-pressed="false">격일<small>2일 주기</small></button>
             <button type="button" class="type-btn" data-type="3" aria-pressed="false">2근 1휴<small>3일 주기</small></button>
             <button type="button" class="type-btn" data-type="4" aria-pressed="false">3근 1휴<small>4일 주기</small></button>
+            <button type="button" class="type-btn" data-type="6" aria-pressed="false">4근 2휴<small>6일 주기 · 이틀 연속 휴무</small></button>
           </div>
         </div>
         <div class="field">
@@ -680,8 +681,8 @@
         <p>쉬는 날이었던 하루를 기준 휴무일로 정하면 그날부터 2일마다(예: 27일 → 29일 → 31일 → 2일) 휴무가 반복됩니다. 계산기에서 '격일(2일 주기)'을 고르고 기준 휴무일을 선택하면 끝입니다.</p>
         <h3>이번 달 짝수일 홀수일 휴무는 어떻게 알 수 있나요?</h3>
         <p>격일 근무는 한 달 동안 같은 홀수일이나 짝수일에만 쉬고, 달이 바뀌면 휴무일의 홀짝도 바뀝니다. 계산기 위쪽에 '이번 달: 홀수일 휴무', '다음 달: 짝수일 휴무 (1월 2일 토)'처럼 자동으로 표시됩니다.</p>
-        <h3>2근 1휴, 3근 1휴도 계산되나요?</h3>
-        <p>네. '2근 1휴(3일 주기)'는 쉬는 날부터 3일마다, '3근 1휴(4일 주기)'는 4일마다 쉬는 날이 반복되도록 계산합니다.</p>
+        <h3>2근 1휴, 3근 1휴, 4근 2휴도 계산되나요?</h3>
+        <p>네. '2근 1휴(3일 주기)'는 쉬는 날부터 3일마다, '3근 1휴(4일 주기)'는 4일마다 쉬는 날이 반복되도록 계산합니다. '4근 2휴(6일 주기)'는 쉬는 날 이틀이 연속으로 이어지고, 그 이틀 중 첫째 날을 기준 휴무일로 고르면 6일마다 이틀씩 쉬는 날이 반복됩니다.</p>
         <h3>부모님께 휴무일을 쉽게 보여 주려면?</h3>
         <p>근무 주기와 기준 휴무일을 고른 뒤 '가족 링크 복사'를 누르고 카카오톡으로 보내면, 받는 분은 설정 없이 링크를 누르는 순간 오늘 휴무인지 바로 볼 수 있습니다.</p>
         <h3>왕글씨 휴무일 계산기는 무료인가요?</h3>
@@ -700,7 +701,15 @@
   var DAY_MS = 86400000;
   var WEEK_KR = ['일', '월', '화', '수', '목', '금', '토'];
   var STORAGE_KEY = 'shiftOffCalc.v1';
-  var VALID_TYPES = { 2: true, 3: true, 4: true };
+  /* type id = 주기(cycle). block = 한 번에 연달아 쉬는 날 수 */
+  var TYPES = {
+    2: { cycle: 2, block: 1 },
+    3: { cycle: 3, block: 1 },
+    4: { cycle: 4, block: 1 },
+    6: { cycle: 6, block: 2 }
+  };
+  function isValidType(t) { return Object.prototype.hasOwnProperty.call(TYPES, t); }
+  function typeInfo(t) { return isValidType(t) ? TYPES[t] : TYPES[2]; }
 
   /* ---------- date helpers (UTC day numbers: no DST/timezone drift) ---------- */
   function dayNum(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / DAY_MS); }
@@ -733,21 +742,34 @@
   function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
 
   /* ---------- core logic ---------- */
-  function isOff(dayNumVal, startNum, cycle) {
+  function isOff(dayNumVal, startNum, type) {
+    var info = typeInfo(type);
     var diff = dayNumVal - startNum;
-    return ((diff % cycle) + cycle) % cycle === 0;
+    var m = ((diff % info.cycle) + info.cycle) % info.cycle;
+    return m < info.block;
   }
-  // 휴무 규칙(주기) 정보: { firstOffDay, ruleText }
-  function monthInfo(y, m, startNum, cycle) {
+  // 휴무 규칙(주기) 정보: { offDays, firstOffDay, ruleText }
+  function monthInfo(y, m, startNum, type) {
+    var info = typeInfo(type), cy = info.cycle, block = info.block;
     var total = daysInMonth(y, m);
     var firstNum = dayNum(y, m, 1);
     var offDays = [];
     for (var d = 1; d <= total; d++) {
-      if (isOff(firstNum + d - 1, startNum, cycle)) offDays.push(d);
+      if (isOff(firstNum + d - 1, startNum, type)) offDays.push(d);
     }
     var ruleText;
-    if (cycle === 2 && offDays.length && offDays[0] <= 2) {
+    if (cy === 2 && block === 1 && offDays.length && offDays[0] <= 2) {
       ruleText = (offDays[0] === 1 ? '홀수일' : '짝수일') + ' 휴무';
+    } else if (block > 1) {
+      // 이틀 연속 휴무처럼 붙어 있는 날은 "3·4일"로 묶어 보여 준다.
+      var groups = [], i = 0;
+      while (i < offDays.length) {
+        var j = i;
+        while (j + 1 < offDays.length && offDays[j + 1] === offDays[j] + 1) j++;
+        groups.push(i === j ? offDays[i] + '일' : offDays[i] + '·' + offDays[j] + '일');
+        i = j + 1;
+      }
+      ruleText = groups.slice(0, 3).join(', ') + (groups.length > 3 ? ' …' : '') + ' 휴무';
     } else {
       var shown = offDays.slice(0, 3).map(function (d) { return d + '일'; }).join('·');
       ruleText = shown + (offDays.length > 3 ? ' …' : '') + ' 휴무';
@@ -769,7 +791,7 @@
       if (!o || typeof o !== 'object') return null;
       var t = parseInt(o.type, 10);
       var sp = parseISO(o.start);
-      if (!VALID_TYPES[t] || !sp) return null;
+      if (!isValidType(t) || !sp) return null;
       var lb = typeof o.label === 'string' ? o.label.slice(0, 12) : '';
       return { type: t, start: toISO(sp.y, sp.m, sp.d), label: lb };
     } catch (e) { return null; }
@@ -783,16 +805,19 @@
     try { q = new URLSearchParams(window.location.search); } catch (e) { return null; }
     var hasAny = q.has('type') || q.has('start') || q.has('label');
     if (!hasAny) return null;
-    var out = {};
-    var t = parseInt(q.get('type'), 10);
-    if (VALID_TYPES[t]) out.type = t;
+    var out = {}, valid = false;
+    var rawType = q.get('type') || '';
+    var t = /^\d+$/.test(rawType) ? parseInt(rawType, 10) : NaN;
+    if (isValidType(t)) { out.type = t; valid = true; }
     var sp = parseISO(q.get('start'));
-    if (sp) out.start = toISO(sp.y, sp.m, sp.d);
+    if (sp) { out.start = toISO(sp.y, sp.m, sp.d); valid = true; }
     if (q.has('label')) {
       var lb = (q.get('label') || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12);
       out.label = lb;
+      if (lb) valid = true;
     }
-    return out;
+    // 하나도 유효하지 않은 주소(?type=9 같은 것)는 가족 링크로 보지 않는다.
+    return valid ? out : null;
   }
 
   function initState() {
@@ -856,10 +881,11 @@
     // next off day (strictly after today)
     var nextDelta = 0;
     var sN = startNum();
-    for (var i = 1; i <= state.type; i++) {
+    var cy = typeInfo(state.type).cycle;
+    for (var i = 1; i <= cy; i++) {
       if (isOff(todayNum + i, sN, state.type)) { nextDelta = i; break; }
     }
-    if (!nextDelta) nextDelta = state.type;
+    if (!nextDelta) nextDelta = cy;
     var when = nextDelta === 1 ? '내일' : nextDelta + '일 뒤';
     elNextOff.textContent = '다음 쉬는 날: ' + fmtMD(todayNum + nextDelta) + ' · ' + when;
   }
@@ -867,10 +893,10 @@
   function nextMonthYM(y, m) { return m === 12 ? { y: y + 1, m: 1 } : { y: y, m: m + 1 }; }
 
   function renderRules() {
-    var sN = startNum(), cy = state.type;
-    var thisInfo = monthInfo(today.y, today.m, sN, cy);
+    var sN = startNum(), ty = state.type;
+    var thisInfo = monthInfo(today.y, today.m, sN, ty);
     var nm = nextMonthYM(today.y, today.m);
-    var nextInfo = monthInfo(nm.y, nm.m, sN, cy);
+    var nextInfo = monthInfo(nm.y, nm.m, sN, ty);
     elRuleThis.textContent = '이번 달(' + today.m + '월): ' + thisInfo.ruleText;
     var nextDate = '';
     if (nextInfo.firstOffDay) {
@@ -896,8 +922,8 @@
   }
 
   function renderCalendar() {
-    var sN = startNum(), cy = state.type;
-    var info = monthInfo(viewY, viewM, sN, cy);
+    var sN = startNum(), ty = state.type;
+    var info = monthInfo(viewY, viewM, sN, ty);
     elCalTitle.textContent = viewY + '년 ' + viewM + '월';
     elCalRule.textContent = '이 달: ' + info.ruleText;
     var firstDow = new Date(Date.UTC(viewY, viewM - 1, 1)).getUTCDay();
@@ -921,6 +947,12 @@
     typeBtns.forEach(function (b) {
       b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-type'), 10) === state.type));
     });
+    var hintEl = $('startHint');
+    if (hintEl) {
+      hintEl.textContent = typeInfo(state.type).block > 1
+        ? '4근 2휴는 이틀 연속 쉬어요. 그 이틀 중 첫째 날(쉬기 시작한 날)을 기준 휴무일로 고르세요. 그날부터 6일마다 이틀씩 쉬는 날이 반복됩니다.'
+        : '달력에서 쉬는 날이었던 하루를 고르세요. 그날부터 규칙이 계산됩니다.';
+    }
     if (elStart.value !== state.start) elStart.value = state.start;
     if (elLabel.value !== state.label) elLabel.value = state.label;
     if (familyMode && state.label) {
@@ -952,7 +984,7 @@
 
   /* ---------- interactions ---------- */
   function setType(t) {
-    if (!VALID_TYPES[t]) return;
+    if (!isValidType(t)) return;
     state.type = t;
     saveState();
     renderAll();
@@ -1023,7 +1055,12 @@
     typeBtns.forEach(function (b) {
       b.addEventListener('click', function () { setType(parseInt(b.getAttribute('data-type'), 10)); });
     });
-    elStart.addEventListener('change', function () { setStart(elStart.value); });
+    elStart.addEventListener('change', function () {
+      if (parseISO(elStart.value)) { setStart(elStart.value); return; }
+      // 빈 값·잘못된 날짜: 화면과 계산 기준이 어긋나지 않도록 되돌린다.
+      elStart.value = state.start;
+      showToast('기준 휴무일을 다시 골라 주세요');
+    });
     elStart.addEventListener('input', function () { if (parseISO(elStart.value)) setStart(elStart.value); });
     elLabel.addEventListener('input', function () { setLabel(elLabel.value); });
     elLabel.addEventListener('change', function () { setLabel(elLabel.value); });

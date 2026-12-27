@@ -34,18 +34,33 @@ def check(cond: bool, msg: str) -> None:
         print("FAIL:", msg)
 
 
-def is_off(d: dt.date, start: dt.date, cycle: int) -> bool:
-    # JS: ((diff % cycle) + cycle) % cycle === 0
-    return (d - start).days % cycle == 0
+def is_off(d: dt.date, start: dt.date, type_id: int = 2) -> bool:
+    # JS: m = ((diff % cycle) + cycle) % cycle; return m < block
+    # type id = 주기(cycle). block = 연달아 쉬는 날 수 (4근2휴 type=6 → cycle 6, block 2)
+    cycle, block = TYPES[type_id]
+    return (d - start).days % cycle < block
 
 
-def month_info(y: int, m: int, start: dt.date, cycle: int):
+TYPES = {2: (2, 1), 3: (3, 1), 4: (4, 1), 6: (6, 2)}
+
+
+def month_info(y: int, m: int, start: dt.date, type_id: int = 2):
     """Mirror of monthInfo() in index.html."""
     import calendar
+    cycle, block = TYPES[type_id]
     total = calendar.monthrange(y, m)[1]
-    off_days = [d for d in range(1, total + 1) if is_off(dt.date(y, m, d), start, cycle)]
-    if cycle == 2 and off_days and off_days[0] <= 2:
+    off_days = [d for d in range(1, total + 1) if is_off(dt.date(y, m, d), start, type_id)]
+    if cycle == 2 and block == 1 and off_days and off_days[0] <= 2:
         rule = ("홀수일" if off_days[0] == 1 else "짝수일") + " 휴무"
+    elif block > 1:
+        groups, i = [], 0
+        while i < len(off_days):
+            j = i
+            while j + 1 < len(off_days) and off_days[j + 1] == off_days[j] + 1:
+                j += 1
+            groups.append(f"{off_days[i]}일" if i == j else f"{off_days[i]}·{off_days[j]}일")
+            i = j + 1
+        rule = ", ".join(groups[:3]) + (" …" if len(groups) > 3 else "") + " 휴무"
     else:
         shown = "·".join(f"{d}일" for d in off_days[:3])
         rule = shown + (" …" if len(off_days) > 3 else "") + " 휴무"
@@ -120,6 +135,30 @@ def main() -> int:
     _, r4 = month_info(2026, 12, START, 4)
     check(r3 == "3일·6일·9일 … 휴무", f"2근1휴 Dec rule ({r3})")
     check(r4 == "3일·7일·11일 … 휴무", f"3근1휴 Dec rule ({r4})")
+
+    # 5b) 4근2휴(6일 주기, 이틀 연속 휴무) — 2026-12-27(첫째 휴무일) 기준
+    check(is_off(D("2026-12-27"), START, 6) and is_off(D("2026-12-28"), START, 6), "4근2휴: 12-27·12-28 off")
+    check(not is_off(D("2026-12-29"), START, 6) and not is_off(D("2026-12-31"), START, 6), "4근2휴: 12-29~12-31 work")
+    check(is_off(D("2027-01-02"), START, 6) and is_off(D("2027-01-03"), START, 6), "4근2휴: 2027-01-02·03 off")
+    off6_dec, r6_dec = month_info(2026, 12, START, 6)
+    off6_jan, r6_jan = month_info(2027, 1, START, 6)
+    check(off6_dec == [3, 4, 9, 10, 15, 16, 21, 22, 27, 28], f"4근2휴 Dec off days ({off6_dec})")
+    check(off6_jan == [2, 3, 8, 9, 14, 15, 20, 21, 26, 27], f"4근2휴 Jan off days ({off6_jan})")
+    check(r6_dec == "3·4일, 9·10일, 15·16일 … 휴무", f"4근2휴 Dec rule ({r6_dec})")
+    check(r6_jan == "2·3일, 8·9일, 14·15일 … 휴무", f"4근2휴 Jan rule ({r6_jan})")
+    # 기준일이 휴무 이틀 중 둘째 날이면 그날부터 6일 주기로 다시 계산된다(안내 문구로 첫째 날을 고르게 함)
+    d2 = D("2026-12-28")
+    check(is_off(d2, d2, 6) and is_off(d2 + dt.timedelta(days=1), d2, 6), "4근2휴 start=12-28 → 12-28·12-29 off")
+    check(not is_off(START, d2, 6), "4근2휴 start=12-28 → 12-27 not off (shifted pattern)")
+    # 다음 휴무(엄격히 오늘 이후) 위치: 휴무 둘째 날이면 5일 뒤, 근무일이면 남은 근무일 수
+    def next_off(today: dt.date, type_id: int, start: dt.date):
+        cyc = TYPES[type_id][0]
+        for k in range(1, cyc + 1):
+            if is_off(today + dt.timedelta(days=k), start, type_id):
+                return k
+        return cyc
+    check(next_off(START, 6, START) == 1, "4근2휴 next off after 12-27(first off) = +1 (tomorrow is the 2nd off day)")
+    check(next_off(d2, 6, START) == 5, "4근2휴 next off after 12-28(second off, start=12-27) = +5")
 
     # 6) 기준일보다 이전 날짜(음수 diff)도 대칭으로 계산
     for iso in ["2026-12-25", "2026-12-23", "2026-12-21"]:
